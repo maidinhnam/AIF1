@@ -72,7 +72,7 @@ def train_model():
     ])
 
     # Create DataFrame
-    root_dir = '/kaggle/input/aif-1-db/content/sorted_movie_posters_paligema'
+    root_dir = 'MovieGenre/content/sorted_movie_posters_paligema'
     df = create_dataframe(root_dir)
 
     # Split dataset into train and validation sets
