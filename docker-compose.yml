@@ -1,0 +1,29 @@
+version: '3.9'
+services:
+  model_api:
+    image: tlzz/aif1:api
+    build:
+      context: .
+      dockerfile: Dockerfile-api
+    ports:
+      - "5000:5000"
+    volumes:
+
+      - ./MovieGenre:/app/MovieGenre
+      - ./models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_HOST=0.0.0.0
+
+  gradio_app:
+    image: tlzz/aif1:gradio
+    build:
+      context: .
+      dockerfile: Dockerfile-gradio
+    ports:
+      - "7860:7860"
+    depends_on:
+      - model_api
+    environment:
+      - API_URL=http://model_api:5000
+      - PYTHONUNBUFFERED=1

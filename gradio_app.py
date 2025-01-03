@@ -1,0 +1,144 @@
+import gradio as gr
+import requests
+import os
+import json
+
+API_URL = os.getenv('API_URL', 'http://localhost:5000')
+
+def predict_genres(files):
+    # Check if user has uploaded files
+    if not files or len(files) == 0:
+        return [], "", "⚠️ Please upload at least one image file (jpg, jpeg, png, bmp, gif)"
+    
+    # Check file formats
+    valid_extensions = {'.jpg', '.jpeg', '.png', '.bmp', '.gif'}
+    image_paths = []
+    
+    for file in files:
+        if file and os.path.exists(file):
+            # Check file extension
+            file_ext = os.path.splitext(file)[1].lower()
+            if file_ext in valid_extensions:
+                image_paths.append(file)
+    
+    # If no valid files
+    if not image_paths:
+        return [], "", "⚠️ Invalid file type. Please upload image files (jpg, jpeg, png, bmp, gif)"
+    
+    # Prepare files for upload
+    multipart_files = []
+    for file in image_paths:
+        multipart_files.append(('images', (os.path.basename(file), open(file, 'rb'), 'image/jpeg')))
+    
+    try:
+        # Send all files in one request
+        response = requests.post(f'{API_URL}/predict', files=multipart_files)
+        
+        # Check response
+        if response.status_code == 200:
+            result = response.json()
+            # Store detailed results
+            detailed_results = {}
+            
+            for prediction in result.get('predictions', []):
+                # Find the genre with the highest probability
+                top_prediction = max(prediction['predictions'], key=lambda x: x['probability'])
+                
+                filename = prediction['filename']
+                
+                # Save detailed information for each file
+                detailed_results[filename] = {
+                    'top_genre': top_prediction['genre'].capitalize(),
+                    'probability': top_prediction['probability'],
+                    'all_predictions': prediction['predictions']
+                }
+            
+            # Convert dictionary to JSON string for storage
+            detailed_results_str = json.dumps(detailed_results)
+            
+            return image_paths, detailed_results_str, "Click on an image to see its genre prediction"
+        else:
+            return [], "", f"❌ API Error: {response.status_code}"
+    
+    except requests.RequestException as e:
+        return [], "", f"❌ Network Error: {str(e)}"
+    except Exception as e:
+        return [], "", f"❌ Unexpected Error: {str(e)}"
+    finally:
+        # Close all file handles
+        for _, (_, file, _) in multipart_files:
+            file.close()
+
+def get_image_details(detailed_results_str, filename):
+    try:
+        detailed_results = json.loads(detailed_results_str)
+        result = detailed_results.get(filename, {})
+        
+        if result:
+            # Format detailed information
+            detail_text = f"📁 Filename: {filename}\n"
+            detail_text += f"🎬 Top Genre: {result.get('top_genre', 'N/A')}\n"
+            detail_text += f"📊 Probability: {result.get('probability', 0):.2%}"
+            
+            return detail_text
+        
+        return "Unable to identify image information"
+    except Exception as e:
+        return "Error processing image details"
+
+# Create interface with Blocks
+with gr.Blocks() as interface:
+    gr.Markdown("# Movie Genre Predictor")
+    
+    with gr.Row():
+        # Left column for input
+        with gr.Column(scale=1):
+            input_files = gr.File(
+                file_count="multiple", 
+                type="filepath", 
+                label="Upload Images", 
+                file_types=['image']
+            )
+            predict_btn = gr.Button("Predict Genres")
+        
+        # Right column for output
+        with gr.Column(scale=2):
+            gallery = gr.Gallery(label="Uploaded Images", columns=3, rows=2, height="auto")
+            detail_box = gr.Textbox(
+                label="Prediction Result", 
+                lines=3, 
+                value="Upload images and click 'Predict Genres' to start"
+            )
+    
+    # Store detailed results as JSON string
+    detailed_results_str = gr.Textbox(visible=False)
+    
+    # Connect components
+    predict_outputs = predict_btn.click(
+        fn=predict_genres, 
+        inputs=input_files, 
+        outputs=[gallery, detailed_results_str, detail_box]
+    )
+    
+    # Image click event
+    def on_image_select(evt: gr.SelectData, detailed_results_str):
+        try:
+            # Get filename from FileData object
+            filename = evt.value['image']['orig_name']
+            
+            return get_image_details(detailed_results_str, filename)
+        except Exception as e:
+            return "Error processing image"
+    
+    gallery.select(
+        fn=on_image_select, 
+        inputs=[detailed_results_str],
+        outputs=detail_box
+    )
+
+# Configuration and launch
+if __name__ == "__main__":
+    interface.launch(
+        server_name="0.0.0.0", 
+        server_port=7860
+    )
