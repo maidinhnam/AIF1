@@ -16,6 +16,9 @@ This project uses AI to predict movie genres based on movie posters or images.
 ### Start the services
 ```docker-compose up```
 
+### Stop and remove containers
+```docker-compose down```
+
 ## Access the Application
 - API Endpoint: http://localhost:5000
 - Gradio Interface: http://localhost:7860
