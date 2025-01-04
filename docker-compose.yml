@@ -7,10 +7,6 @@ services:
       dockerfile: Dockerfile-api
     ports:
       - "5000:5000"
-    volumes:
-
-      - ./MovieGenre:/app/MovieGenre
-      - ./models:/app/models
     environment:
       - PYTHONUNBUFFERED=1
       - API_HOST=0.0.0.0
