@@ -7,9 +7,7 @@ services:
       dockerfile: Dockerfile-api
     ports:
       - "5000:5000"
-    environment:
-      - PYTHONUNBUFFERED=1
-      - API_HOST=0.0.0.0
+
 
   gradio_app:
     image: tlzz/aif1:gradio
@@ -22,4 +20,4 @@ services:
       - model_api
     environment:
       - API_URL=http://model_api:5000
-      - PYTHONUNBUFFERED=1
+

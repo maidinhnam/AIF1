@@ -1,9 +1,6 @@
 # Use cross-platform base image
 FROM python:3.9-slim
 
-# Environment settings
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
 
 # Working directory
 WORKDIR /app
