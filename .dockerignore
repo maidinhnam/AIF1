@@ -2,7 +2,7 @@
 MovieGenre/
 .gradio/
 __pycache__/
-models
+
 
 
 best_movie_genre_model.pth

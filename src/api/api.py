@@ -4,7 +4,7 @@ import torchvision.transforms as transforms
 from PIL import Image
 import io
 import os
-from train import Model  
+from train_genre_classifier import Model  
 
 app = Flask(__name__)
 

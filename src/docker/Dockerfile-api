@@ -18,7 +18,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy source code
-COPY api.py train.py ./
+COPY src/api/api.py src/training/train_genre_classifier.py ./
 
 # Download model (optional)
 RUN wget --no-check-certificate 'https://drive.google.com/uc?export=download&id=156QVB7IROab6_Li2GJRqj0PdJHLxbys5' -O best_movie_genre_model.pth || touch best_movie_genre_model.pth
