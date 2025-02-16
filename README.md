@@ -59,7 +59,7 @@ docker-compose down
 
 ## 🌍 Try Online
 
-If you don’t have Docker or are unfamiliar with IT techniques, don’t worry! You can try the web platform online (you can contact us to turn on the website since it is usually hibernated):
+If you don’t have Docker or are unfamiliar with IT techniques, don’t worry! You can try the web platform online (you can contact us to turn on the website since it is usually hibernated to save the resources):
 
 🔗 **[AIF Project Movie Demo](https://aif1-production.up.railway.app)**
 
