@@ -3,19 +3,20 @@ import torch.nn as nn
 import pandas as pd
 import numpy as np
 import torchvision.transforms as transforms
-from torch.utils.data import Dataset, DataLoader, Subset
-from torchvision import datasets
+from torch.utils.data import Dataset, DataLoader
 from torchvision.models import efficientnet_b0
 from PIL import Image
 from sklearn.model_selection import train_test_split
+import gdown
+import zipfile
 import os
 
 # Create DataFrame from image dataset
-def create_dataframe(root_dir):
+def create_dataframe(data_dir):
     data = []
     valid_extensions = {".jpg", ".jpeg", ".png"}
-    for class_name in os.listdir(root_dir):
-        class_path = os.path.join(root_dir, class_name)
+    for class_name in os.listdir(data_dir):
+        class_path = os.path.join(data_dir, class_name)
         if os.path.isdir(class_path):
             for img_name in os.listdir(class_path):
                 img_path = os.path.join(class_path, img_name)
@@ -61,13 +62,13 @@ class OODDetector(nn.Module):
         return self.efficientnet(x)
 
 # Train the model using the Poster dataset and CIFAR-10 for evaluation
-def train_model(root_dir, cifar_dir, num_epochs=2, batch_size=32, save_path="../../asset/ood_detector.pth"):
+def train_model(data_dir, num_epochs=2, batch_size=32, save_path="../../asset/ood_detector.pth"):
     transform = transforms.Compose([
         transforms.Resize((256, 256)),
         transforms.ToTensor(),
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
     ])
-    df_poster = create_dataframe(root_dir)
+    df_poster = create_dataframe(data_dir)
     train_df, val_df = train_test_split(df_poster, test_size=0.2, random_state=42)
     train_dataset = CustomDataset(train_df, transform=transform)
     val_dataset = CustomDataset(val_df, transform=transform)
@@ -128,7 +129,22 @@ def train_model(root_dir, cifar_dir, num_epochs=2, batch_size=32, save_path="../
     return threshold
 
 if __name__ == "__main__":
-    ROOT_DIR = "../../data/MovieGenre/content/sorted_movie_posters_paligema"
-    CIFAR_DIR = "../../data/cifar-10-batches-py"
-    threshold = train_model(ROOT_DIR, CIFAR_DIR)
-    threshold = 10
+    # Dataset Paths
+    DATA_DIR = "../../data/MovieGenre"
+    ZIP_PATH = "../../data/MovieGenre.zip"
+    FILE_ID = "1-1OSGlN2EOqyZuehBgpgI8FNOtK-caYf"
+
+    # Download dataset if not already present
+    if not os.path.exists(DATA_DIR):
+        if not os.path.exists(ZIP_PATH):
+            print("Downloading dataset...")
+            gdown.download(f"https://drive.google.com/uc?id={FILE_ID}", ZIP_PATH, quiet=False)
+        
+        # Extract dataset
+        print("Extracting dataset...")
+        with zipfile.ZipFile(ZIP_PATH, 'r') as zip_ref:
+            zip_ref.extractall(DATA_DIR)
+        print("Dataset extracted successfully!")
+    
+    threshold = train_model(data_dir = '../../data/MovieGenre/content/sorted_movie_posters_paligema')
+    threshold = -7.048 # Use a pre-obtained result to support API running

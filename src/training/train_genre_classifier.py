@@ -102,8 +102,6 @@ def train_model(data_dir):
     model.to(device)
     
     best_val_accuracy = 0.0
-    
-
         
     for epoch in range(num_epochs):
         model.train()
