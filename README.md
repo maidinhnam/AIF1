@@ -42,7 +42,7 @@ Run:
 docker-compose build
 ```
 
-### 2️⃣ **Start the Container** ▶️
+### 2️⃣ **Start the Containers** ▶️
 
 Run:
 
@@ -58,7 +58,7 @@ Go to:
 
 - 🔗 **[http://localhost:7860](http://localhost:7860)**
 
-### 4️⃣ **Stop the Container** 🛑
+### 4️⃣ **Stop the Containers** 🛑
 
 To stop the app, press **Ctrl + C** in the terminal where it's running.
 
