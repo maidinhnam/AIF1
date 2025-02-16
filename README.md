@@ -25,6 +25,15 @@ You need these installed to run the project:
 
 ## 🚀 How to Run
 
+### 📥 **Clone the Repository**
+Before building the project, clone the GitHub repository:
+```sh
+git clone https://github.com/maidinhnam/AIF1.git
+cd AIF1
+```
+
+Make sure to open a terminal in the project directory before running the following commands.
+
 ### 1️⃣ **Build the Project** 🏗️
 
 Run:
