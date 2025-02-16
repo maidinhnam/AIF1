@@ -85,7 +85,7 @@ annoy_index = AnnoyIndex(dim, 'angular')
 for i, embedding in enumerate(features_list):
     annoy_index.add_item(i, embedding)
 
-annoy_index.build(20)
-annoy_index.save('annoy_poster_20.ann')
+annoy_index.build(50)
+annoy_index.save('annoy_poster_50.ann')
 
 print("Annoy index saved successfully.")
