@@ -59,7 +59,7 @@ docker-compose down
 
 ## 🌍 Try Online
 
-If you don’t have Docker or are not familiar with IT techniques, don’t worry! You can try the web platform online:
+If you don’t have Docker or are unfamiliar with IT techniques, don’t worry! You can try the web platform online (you can contact us to turn on the website since it is usually hibernated):
 
 🔗 **[AIF Project Movie Demo](https://aif1-production.up.railway.app)**
 
@@ -69,10 +69,10 @@ You need to run commands with `sudo`, if not you will get a permission error.
 
 ## 📌 Important Notes
 
-This project is designed to help us get familiar with development tools used in Data Science. Therefore, the primary goal is not model performance.
+This project is designed to help us become familiar with the tools used in Data Science. Therefore, the primary goal is not model performance.
 
 We encourage you to use the sample examples in the `./samples_readme/` directory to obtain satisfactory results.
 
 ## 🚀 Looking for Improvements
 
-Thank you for using our project! If you have any suggestions to improve the model's performance or enhance the user interface, feel free to share them with us.
+Thank you for reviewing our project! If you have any suggestions to improve the model's performance or enhance the user interface, feel free to share them with us!
