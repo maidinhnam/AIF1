@@ -4,7 +4,7 @@ services:
     image: tlzz/aif1:api
     build:
       context: .
-      dockerfile: src/docker/Dockerfile-api.dockerfile
+      dockerfile: src/docker/Dockerfile-api
     ports:
       - "5000:5000"
 
@@ -13,7 +13,7 @@ services:
     image: tlzz/aif1:gradio
     build:
       context: .
-      dockerfile: src/docker/Dockerfile-gradio.dockerfile
+      dockerfile: src/docker/Dockerfile-gradio
     ports:
       - "7860:7860"
     depends_on:
