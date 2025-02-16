@@ -11,10 +11,10 @@
 
 AIF Project Movie is a web platform that uses AI for movie-related tasks:
 
-- 🎭 **Detect Movie Posters**: Check if an uploaded image is a valid movie poster.
+- 🎭 **Detect Movie Posters**: Check if an uploaded image is a valid movie poster. You can upload multiple images at the same time for this functionality.
   
   <img src='/samples_readme/not%20a%20poster%20pred.png' width='400px'>
-- 🎬 **Predict Movie Genre**: Identify a movie's genre based on its poster.
+- 🎬 **Predict Movie Genre**: Identify a movie's genre based on its poster. You can upload multiple images at the same time for this functionality.
   
   <img src='/samples_readme/poster%20genre%20pred.png' width='400px'>
 - 🖼️ **Poster-Based Recommendation**: Find 5 similar movies using poster features.
