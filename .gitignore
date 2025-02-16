@@ -1,4 +1,5 @@
 data/
+asset/
 MovieGenre/
 .gradio/
 __pycache__/
