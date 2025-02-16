@@ -57,8 +57,7 @@ def predict_genres(files):
                 else:
                     # Store information for non-poster images
                     detailed_results[filename] = {
-                        'is_poster': False,
-                        'ood_score': prediction.get('ood_score', 0)
+                        'is_poster': False
                     }
 
                 # Add path to valid images list
@@ -86,10 +85,8 @@ def get_image_details(detailed_results_str, filename):
     try:
         detailed_results = json.loads(detailed_results_str)
         result = detailed_results.get(filename, {})
-        
         if result:
             detail_text = f"📁 Filename: {filename}\n"
-            
             if result.get('is_poster', False):
                 # Format detailed information for movie posters
                 detail_text += f"✅ Image Type: Movie Poster\n"
@@ -97,13 +94,12 @@ def get_image_details(detailed_results_str, filename):
                 detail_text += f"📊 Probability: {result.get('probability', 0):.2%}"
             else:
                 # Format information for non-poster images
-                detail_text += f"❌ Not a Movie Poster\n"
-                detail_text += f"📊 OOD Score: {result.get('ood_score', 0):.3f}"
-            
+                detail_text += f"❌ This is not a Movie Poster"
             return detail_text
         return "Unable to identify image information"
     except Exception as e:
         return f"Error processing image details: {str(e)}"
+
 
 # Rest of the code remains the same
 def recommend_movies(plot, method):
@@ -163,7 +159,7 @@ def recommend_posters(file):
 with gr.Blocks() as interface:
     gr.Markdown("# Movie Analysis Tool")
     
-    with gr.Tab("Genre Prediction"):
+    with gr.Tab("Poster Prediction"):
         with gr.Row():
             with gr.Column(scale=1):
                 input_files = gr.File(
