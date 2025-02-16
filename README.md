@@ -19,8 +19,7 @@ This project uses AI to predict movie genres based on movie posters or images.
 ```docker-compose down```
 
 ## Access the Application
-- API Endpoint: http://localhost:5000
-- Gradio Interface: http://localhost:7860
+- Web app Interface: http://localhost:7860
 
 ## Web Demo:
 🔗 Link: https://aif1-production.up.railway.app
