@@ -151,6 +151,21 @@ def train_model():
                       f'Loss: {running_loss/100:.4f}, Acc: {100.*correct/total:.2f}%')
                 running_loss = 0.0
         
+        # Validation
+        model.eval()
+        val_correct = 0
+        val_total = 0
+        val_loss = 0.0
+        with torch.no_grad():
+            for images, labels in val_loader:
+                images, labels = images.to(device), labels.to(device)
+                outputs = model(images)
+                loss = criterion(outputs, labels)
+                val_loss += loss.item()
+                _, predicted = outputs.max(1)
+                val_total += labels.size(0)
+                val_correct += predicted.eq(labels).sum().item()
+        
         val_accuracy = 100. * val_correct / val_total
         val_loss = val_loss / len(val_loader)
         print(f'Validation Accuracy: {val_accuracy:.2f}%, Validation Loss: {val_loss:.4f}')
