@@ -159,7 +159,7 @@ def train_model(data_dir):
         # Save the best model
         if val_accuracy > best_val_accuracy:
             best_val_accuracy = val_accuracy
-            torch.save(model.state_dict(), '../../weights/best_movie_genre_model.pth')
+            torch.save(model.state_dict(), '../../asset/best_movie_genre_model.pth')
         
         scheduler.step(val_accuracy)
         
