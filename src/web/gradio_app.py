@@ -32,7 +32,7 @@ def predict_genres(files):
     
     try:
         # Send all files in one request
-        response = requests.post(f'{API_URL}/predict', files=multipart_files)
+        response = requests.post(f'{API_URL}/genre_predict', files=multipart_files)
         
         # Check response
         if response.status_code == 200:
