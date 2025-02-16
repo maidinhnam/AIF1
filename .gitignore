@@ -1,9 +1,9 @@
-
+data/
 MovieGenre/
 .gradio/
 __pycache__/
-
-
+weights/
+*/*/__pycache__
 
 
 best_movie_genre_model.pth

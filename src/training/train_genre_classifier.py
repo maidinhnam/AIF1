@@ -72,7 +72,7 @@ def train_model():
     ])
 
     # Create DataFrame
-    root_dir = 'MovieGenre/content/sorted_movie_posters_paligema'
+    root_dir = 'data/MovieGenre/content/sorted_movie_posters_paligema'
     df = create_dataframe(root_dir)
 
     # Split dataset into train and validation sets
@@ -173,7 +173,7 @@ def train_model():
         # Save the best model
         if val_accuracy > best_val_accuracy:
             best_val_accuracy = val_accuracy
-            torch.save(model.state_dict(), 'best_movie_genre_model.pth')
+            torch.save(model.state_dict(), 'weights/best_movie_genre_model.pth')
         
         scheduler.step(val_accuracy)
         
