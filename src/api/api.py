@@ -2,7 +2,7 @@ from flask import Flask
 import os
 import sys
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
-from routes import genre_prediction, poster_recommendation, plot_recommendation, ood_prediction
+from routes import genre_prediction #, poster_recommendation, plot_recommendation, ood_prediction
 
 app = Flask(__name__)
 

@@ -3,20 +3,17 @@ import sys
 import gdown
 import zipfile
 import torch
-import torch.nn as nn
 import torchvision.transforms as transforms
 from torchvision import datasets
 from torch.utils.data import DataLoader
 import pandas as pd
 from annoy import AnnoyIndex
-
-# Ensure correct module path
 sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..', '..')))
 from src.training.train_genre_classifier import Model
 
 # Dataset Paths
-DATA_DIR = "data/MLP-20M"
-ZIP_PATH = "data/MLP-20M.zip"
+DATA_DIR = "../../data/MLP-20M"
+ZIP_PATH = "../../data/MLP-20M.zip"
 FILE_ID = "1b_0mqJxwEzOWvjB1PfPl0FCZPjbxpW8B"
 
 # Download dataset if not already present
@@ -35,7 +32,7 @@ if not os.path.exists(DATA_DIR):
 NUM_CLASSES = 10
 model = Model(NUM_CLASSES)
 
-WEIGHTS_PATH = "weights/best_movie_genre_model.pth"
+WEIGHTS_PATH = "../../weights/best_movie_genre_model.pth"
 if os.path.exists(WEIGHTS_PATH):
     model.load_state_dict(torch.load(WEIGHTS_PATH, map_location=torch.device("cpu")))
 else:
@@ -45,7 +42,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model.to(device)
 model.eval()
 
-# Dataset class to return image paths
+# Dataset class to return image and paths
 class ImageAndPathsDataset(datasets.ImageFolder):
     def __getitem__(self, index):
         img, _ = super().__getitem__(index)
@@ -79,8 +76,7 @@ df = pd.DataFrame({'features': features_list, 'path': paths_list})
 print(df.head())
 
 # Annoy Index Setup
-dim = model.fc.out_features  # Ensure correct embedding size
-annoy_index = AnnoyIndex(dim, 'angular')
+annoy_index = AnnoyIndex(NUM_CLASSES, 'angular')
 
 for i, embedding in enumerate(features_list):
     annoy_index.add_item(i, embedding)
