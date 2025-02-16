@@ -50,7 +50,7 @@ Run:
 docker-compose up
 ```
 After this command, we need to wait for a while until the API restarts completely (see image below), unless we encounter the API error.
-![image](https://github.com/user-attachments/assets/be65bf5d-eacd-4051-92b9-3670d7c97c4c)
+![image](/samples_readme/docker-up%20success.png)
 
 ### 3️⃣ **Use the Web Platform** 🌐
 
