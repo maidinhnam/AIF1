@@ -2,7 +2,7 @@ flask==2.2.5
 pillow==10.2.0
 requests==2.31.0
 gradio==4.44.1
-<<<<<<< HEAD
+
 
 scikit-learn==1.2.2
 
@@ -11,6 +11,4 @@ annoy==1.17.0
 transformers==4.48.0
 
 gdown
-=======
-scikit-learn==1.2.2
->>>>>>> 28b36461ac5f7aaa58a8d4fe488e9afc1b6a2cfc
+
