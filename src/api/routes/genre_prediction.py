@@ -23,7 +23,7 @@ def load_model():
     ]
     num_classes = len(class_names)
     model = Model(num_classes)
-    model.load_state_dict(torch.load('best_movie_genre_model.pth', map_location=device))
+    model.load_state_dict(torch.load('./asset/best_movie_genre_model.pth', map_location=device))
     model.to(device)
     model.eval()
 

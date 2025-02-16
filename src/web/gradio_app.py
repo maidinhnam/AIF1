@@ -86,52 +86,77 @@ def get_image_details(detailed_results_str, filename):
     except Exception as e:
         return "Error processing image details"
 
+def recommend_movies(plot, method):
+    if not method:
+        return "⚠️ Please select a recommendation method first."
+    try:
+        response = requests.post(f'{API_URL}/plot_recommend/{method}', json={'plot': plot})
+        if response.status_code == 200:
+            recommendations = response.json().get('recommendations', [])
+            result = ""
+            for i, movie in enumerate(recommendations, 1):
+                result += f"{i}. {movie['title']}\n"
+                result += f" Overview: {movie['overview']}\n\n"
+            return result
+        else:
+            return f"❌ API Error: {response.status_code}"
+    except requests.RequestException as e:
+        return f"❌ Network Error: {str(e)}"
+    except Exception as e:
+        return f"❌ Unexpected Error: {str(e)}"
+
 # Create interface with Blocks
 with gr.Blocks() as interface:
-    gr.Markdown("# Movie Genre Predictor")
+    gr.Markdown("# Movie Analysis Tool")
     
-    with gr.Row():
-        # Left column for input
-        with gr.Column(scale=1):
-            input_files = gr.File(
-                file_count="multiple", 
-                type="filepath", 
-                label="Upload Images", 
-                file_types=['image']
-            )
-            predict_btn = gr.Button("Predict Genres")
-        
-        # Right column for output
-        with gr.Column(scale=2):
-            gallery = gr.Gallery(label="Uploaded Images", columns=3, rows=2, height="auto")
-            detail_box = gr.Textbox(
-                label="Prediction Result", 
-                lines=3, 
-                value="Upload images and click 'Predict Genres' to start"
-            )
+    with gr.Tab("Genre Prediction"):
+        with gr.Row():
+            with gr.Column(scale=1):
+                input_files = gr.File(
+                    file_count="multiple",
+                    type="filepath",
+                    label="Upload Images",
+                    file_types=['image']
+                )
+                predict_btn = gr.Button("Predict Genres")
+            with gr.Column(scale=2):
+                gallery = gr.Gallery(label="Uploaded Images", columns=3, rows=2, height="auto")
+                detail_box = gr.Textbox(
+                    label="Prediction Result",
+                    lines=3,
+                    value="Upload images and click 'Predict Genres' to start"
+                )
+        detailed_results_str = gr.Textbox(visible=False)
     
-    # Store detailed results as JSON string
-    detailed_results_str = gr.Textbox(visible=False)
+    with gr.Tab("Plot Recommendation"):
+        recommendation_method = gr.Radio(["tfidf", "distilbert"], label="Select Recommendation Method")
+        plot_input = gr.Textbox(label="Enter Movie Plot", lines=5)
+        recommend_btn = gr.Button("Get Recommendations")
+        recommendation_output = gr.Textbox(label="Recommended Movies", lines=10)
     
     # Connect components
-    predict_outputs = predict_btn.click(
-        fn=predict_genres, 
-        inputs=input_files, 
+    predict_btn.click(
+        fn=predict_genres,
+        inputs=input_files,
         outputs=[gallery, detailed_results_str, detail_box]
     )
     
-    # Image click event
+    recommend_btn.click(
+        fn=recommend_movies,
+        inputs=[plot_input, recommendation_method],
+        outputs=recommendation_output
+    )
+    
+    # Image click event (for genre prediction)
     def on_image_select(evt: gr.SelectData, detailed_results_str):
         try:
-            # Get filename from FileData object
             filename = evt.value['image']['orig_name']
-            
             return get_image_details(detailed_results_str, filename)
         except Exception as e:
             return "Error processing image"
     
     gallery.select(
-        fn=on_image_select, 
+        fn=on_image_select,
         inputs=[detailed_results_str],
         outputs=detail_box
     )
@@ -139,6 +164,6 @@ with gr.Blocks() as interface:
 # Configuration and launch
 if __name__ == "__main__":
     interface.launch(
-        server_name="0.0.0.0", 
+        server_name="0.0.0.0",
         server_port=7860
     )
