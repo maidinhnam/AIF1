@@ -36,7 +36,7 @@ To launch the application, run:
 docker-compose up
 ```
 
-### Stop the Containers
+### Stop and delete the Containers
 To stop the running containers, use:
 ```sh
 docker-compose down
