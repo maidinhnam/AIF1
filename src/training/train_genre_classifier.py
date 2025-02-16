@@ -1,6 +1,5 @@
 import torch
 import torch.nn as nn
-import torchvision
 import torchvision.transforms as transforms
 from torch.utils.data import DataLoader, Dataset
 from torchvision.models import efficientnet_b0
@@ -9,6 +8,9 @@ import os
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from PIL import Image  
+import gdown
+import zipfile
+import os
 
 class CustomDataset(Dataset):
     def __init__(self, dataframe, transform=None):
@@ -52,17 +54,17 @@ class Model(nn.Module):
         return self.efficientnet(x)
 
 
-def create_dataframe(root_dir):
+def create_dataframe(data_dir):
     data = []
-    for class_name in os.listdir(root_dir):
-        class_path = os.path.join(root_dir, class_name)
+    for class_name in os.listdir(data_dir):
+        class_path = os.path.join(data_dir, class_name)
         if os.path.isdir(class_path):
             for img_name in os.listdir(class_path):
                 img_path = os.path.join(class_path, img_name)
                 data.append([img_path, class_name])
     return pd.DataFrame(data, columns=['path', 'class'])
 
-def train_model():
+def train_model(data_dir):
     # Set up data transformations
     transform = transforms.Compose([
         transforms.Resize((256, 256)),
@@ -72,8 +74,7 @@ def train_model():
     ])
 
     # Create DataFrame
-    root_dir = '../../data/MovieGenre/content/sorted_movie_posters_paligema'
-    df = create_dataframe(root_dir)
+    df = create_dataframe(data_dir)
 
     # Split dataset into train and validation sets
     train_df, val_df = train_test_split(df, test_size=0.2, stratify=df['class'], random_state=42)
@@ -149,22 +150,7 @@ def train_model():
             if i % 100 == 99:
                 print(f'Epoch [{epoch+1}/{num_epochs}], Step [{i+1}/{len(train_loader)}], '
                       f'Loss: {running_loss/100:.4f}, Acc: {100.*correct/total:.2f}%')
-                running_loss = 0.0
-        
-        # Validation
-        model.eval()
-        val_correct = 0
-        val_total = 0
-        val_loss = 0.0
-        with torch.no_grad():
-            for images, labels in val_loader:
-                images, labels = images.to(device), labels.to(device)
-                outputs = model(images)
-                loss = criterion(outputs, labels)
-                val_loss += loss.item()
-                _, predicted = outputs.max(1)
-                val_total += labels.size(0)
-                val_correct += predicted.eq(labels).sum().item()
+                running_loss = 0.0    
         
         val_accuracy = 100. * val_correct / val_total
         val_loss = val_loss / len(val_loader)
@@ -173,7 +159,7 @@ def train_model():
         # Save the best model
         if val_accuracy > best_val_accuracy:
             best_val_accuracy = val_accuracy
-            torch.save(model.state_dict(), '../../weights/best_movie_genre_model.pth')
+            torch.save(model.state_dict(), '../../asset/best_movie_genre_model.pth')
         
         scheduler.step(val_accuracy)
         
@@ -184,4 +170,21 @@ def train_model():
     print('Finished Training')
 
 if __name__ == '__main__':
-    train_model()
+    # Dataset Paths
+    DATA_DIR = "../../data/MovieGenre"
+    ZIP_PATH = "../../data/MovieGenre.zip"
+    FILE_ID = "1-1OSGlN2EOqyZuehBgpgI8FNOtK-caYf"
+
+    # Download dataset if not already present
+    if not os.path.exists(DATA_DIR):
+        if not os.path.exists(ZIP_PATH):
+            print("Downloading dataset...")
+            gdown.download(f"https://drive.google.com/uc?id={FILE_ID}", ZIP_PATH, quiet=False)
+        
+        # Extract dataset
+        print("Extracting dataset...")
+        with zipfile.ZipFile(ZIP_PATH, 'r') as zip_ref:
+            zip_ref.extractall(DATA_DIR)
+        print("Dataset extracted successfully!")
+    
+    train_model(data_dir = '../../data/MovieGenre/content/sorted_movie_posters_paligema')
