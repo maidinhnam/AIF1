@@ -42,7 +42,7 @@ Run:
 docker-compose build
 ```
 
-### 2️⃣ **Start the Container** ▶️
+### 2️⃣ **Start the Containers** ▶️
 
 Run:
 
@@ -58,7 +58,7 @@ Go to:
 
 - 🔗 **[http://localhost:7860](http://localhost:7860)**
 
-### 4️⃣ **Stop the Container** 🛑
+### 4️⃣ **Stop the Containers** 🛑
 
 To stop the app, press **Ctrl + C** in the terminal where it's running.
 
@@ -82,7 +82,7 @@ You need to run commands with `sudo`, if not you will get a permission error.
 
 This project is designed to help us become familiar with the tools used in Data Science. Therefore, the primary goal is not model performance.
 
-We encourage you to use the sample examples in the `./samples_readme/` directory to obtain satisfactory results.
+We invite you to see some examples in the `./samples_readme/` directory.
 
 ## 🚀 Looking for Improvements
 
