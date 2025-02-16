@@ -1,9 +1,6 @@
 flask==2.2.5
-
 pillow==10.2.0
-
 requests==2.31.0
-
 gradio==4.44.1
-
 scikit-learn==1.2.2
+annoy==1.17.3
