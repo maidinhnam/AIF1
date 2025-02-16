@@ -8,6 +8,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y \
     wget \
     build-essential \
+    unzip \
     && rm -rf /var/lib/apt/lists/*
 
 
@@ -15,6 +16,12 @@ RUN apt-get update && apt-get install -y \
 # Copy requirements and install dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+
+RUN gdown https://drive.google.com/uc?id=1b_0mqJxwEzOWvjB1PfPl0FCZPjbxpW8B -O MLP-20M.zip && \
+    unzip MLP-20M.zip && \
+    rm MLP-20M.zip
+
+#COPY MLP-20M /app/MLP-20M
 
 # Copy Gradio source code
 COPY src/web/gradio_app.py ./

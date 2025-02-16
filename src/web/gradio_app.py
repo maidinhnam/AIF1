@@ -104,6 +104,41 @@ def recommend_movies(plot, method):
         return f"❌ Network Error: {str(e)}"
     except Exception as e:
         return f"❌ Unexpected Error: {str(e)}"
+def recommend_posters(file):
+    # Check if user has uploaded a file
+    if not file:
+        return None, "⚠️ Please upload an image file (jpg, jpeg, png, bmp, gif)"
+
+    # Check file format
+    valid_extensions = {'.jpg', '.jpeg', '.png', '.bmp', '.gif'}
+    file_ext = os.path.splitext(file)[1].lower()
+    if file_ext not in valid_extensions:
+        return None, "⚠️ Invalid file type. Please upload an image file (jpg, jpeg, png, bmp, gif)"
+
+    try:
+        # Prepare file for upload
+        with open(file, 'rb') as f:
+            file_content = f.read()
+        files = {'poster': (os.path.basename(file), file_content, 'image/jpeg')}
+
+        # Send request to API
+        response = requests.post(f'{API_URL}/poster_recommend', files=files)
+
+        # Check response
+        if response.status_code == 200:
+            result = response.json()
+            recommended_movies = result.get('recommended_movies', [])
+            # Return paths of recommended posters
+            return recommended_movies, "Here are the 5 most similar movie posters"
+        else:
+            return None, f"❌ API Error: {response.status_code}"
+    except IOError as e:
+        return None, f"❌ File Error: {str(e)}"
+    except requests.RequestException as e:
+        return None, f"❌ Network Error: {str(e)}"
+    except Exception as e:
+        return None, f"❌ Unexpected Error: {str(e)}"
+
 
 # Create interface with Blocks
 with gr.Blocks() as interface:
@@ -127,6 +162,14 @@ with gr.Blocks() as interface:
                     value="Upload images and click 'Predict Genres' to start"
                 )
         detailed_results_str = gr.Textbox(visible=False)
+    with gr.Tab("Poster Recommendation"):
+        with gr.Row():
+            with gr.Column(scale=1):
+                poster_input = gr.Image(type="filepath", label="Upload Movie Poster")
+                recommend_poster_btn = gr.Button("Get Similar Posters")
+            with gr.Column(scale=2):
+                poster_gallery = gr.Gallery(label="Similar Movie Posters", columns=5, rows=1, height="auto")
+                poster_output = gr.Textbox(label="Recommendation Result")
     
     with gr.Tab("Plot Recommendation"):
         recommendation_method = gr.Radio(["tfidf", "distilbert"], label="Select Recommendation Method")
@@ -140,12 +183,17 @@ with gr.Blocks() as interface:
         inputs=input_files,
         outputs=[gallery, detailed_results_str, detail_box]
     )
-    
     recommend_btn.click(
         fn=recommend_movies,
         inputs=[plot_input, recommendation_method],
         outputs=recommendation_output
     )
+    recommend_poster_btn.click(
+        fn=recommend_posters,
+        inputs=poster_input,
+        outputs=[poster_gallery, poster_output]
+    )
+    
     
     # Image click event (for genre prediction)
     def on_image_select(evt: gr.SelectData, detailed_results_str):

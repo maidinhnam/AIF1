@@ -24,6 +24,8 @@ COPY src ./src
 # Download model 
 RUN gdown https://drive.google.com/drive/folders/1I5Zm0OMygEneRCHSs3VwBAJCc0729GCe -O ./asset --folder
 
+##COPY asset /app/asset
+
 # Expose port
 EXPOSE 5000
 
