@@ -4,17 +4,18 @@
 This project uses AI to predict movie genres based on movie posters or images.
 
 ## Prerequisites
-- Docker Desktop
+- Docker
+- Docker compose
 
 ## Build and Run with Docker Compose
 
 ### Build the images
 ```docker-compose build```
 
-### Start the services
+### Start the containers
 ```docker-compose up```
 
-### Stop and remove containers
+### Stop the containers
 ```docker-compose down```
 
 ## Access the Application
